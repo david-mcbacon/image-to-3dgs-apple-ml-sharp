@@ -49,6 +49,19 @@ echo "==============================================${NC}"
 echo ""
 
 # =============================================================================
+# CHECK DOCKER AVAILABILITY
+# =============================================================================
+
+echo -e "${GREEN}🐳 Checking if Docker is running...${NC}"
+if ! docker info >/dev/null 2>&1; then
+    echo -e "${YELLOW}❌ Docker is not running or not accessible${NC}"
+    echo "Please start Docker and try again."
+    exit 1
+fi
+echo -e "${GREEN}✅ Docker is running${NC}"
+echo ""
+
+# =============================================================================
 # START DOCKER COMPOSE (FRONTEND)
 # =============================================================================
 
