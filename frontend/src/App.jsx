@@ -38,6 +38,23 @@ function App() {
     };
   }, [preview, convertedFileUrl]);
 
+  const handleNewUpload = () => {
+    // Reset state to go back to upload form
+    if (convertedFileUrl) {
+      URL.revokeObjectURL(convertedFileUrl);
+    }
+    setConvertedFileUrl(null);
+    setFile(null);
+    setPreview(null);
+    setError(null);
+    setSuccess(false);
+    // Reset file input
+    const fileInput = document.getElementById("file-input");
+    if (fileInput) {
+      fileInput.value = "";
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -113,88 +130,107 @@ function App() {
 
   return (
     <div className="app">
-      <div className="container">
-        <h1>Sharp 3DGS Converter</h1>
-        <p className="subtitle">
-          Convert images to 3D Gaussian Splatting (.ply) files with Apple's
-          ML-SHARP model
-        </p>
+      {!convertedFileUrl ? (
+        <div className="container">
+          <h1>Sharp 3DGS Converter</h1>
+          <p className="subtitle">
+            Convert images to 3D Gaussian Splatting (.ply) files with Apple's
+            ML-SHARP model
+          </p>
 
-        <form onSubmit={handleSubmit} className="upload-form">
-          <div className="file-input-wrapper">
-            <input
-              id="file-input"
-              type="file"
-              accept="image/jpeg,image/jpg,image/png,image/heic,image/webp"
-              onChange={handleFileChange}
-              disabled={loading}
-              className="file-input"
-            />
-            <label htmlFor="file-input" className="file-label">
-              {file ? file.name : "Choose an image file"}
-            </label>
-          </div>
+          <form onSubmit={handleSubmit} className="upload-form">
+            <div className="file-input-wrapper">
+              <input
+                id="file-input"
+                type="file"
+                accept="image/jpeg,image/jpg,image/png,image/heic,image/webp"
+                onChange={handleFileChange}
+                disabled={loading}
+                className="file-input"
+              />
+              <label htmlFor="file-input" className="file-label">
+                {file ? file.name : "Choose an image file"}
+              </label>
+            </div>
 
-          {preview && (
-            <div className="image-preview-wrapper">
-              <img src={preview} alt="Preview" className="image-preview" />
+            {preview && (
+              <div className="image-preview-wrapper">
+                <img src={preview} alt="Preview" className="image-preview" />
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={!file || loading}
+              className="convert-button"
+            >
+              {loading ? "Converting..." : "Convert to .ply"}
+            </button>
+          </form>
+
+          {error && (
+            <div className="message error">
+              <strong>Error:</strong> {error}
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={!file || loading}
-            className="convert-button"
-          >
-            {loading ? "Converting..." : "Convert to .ply"}
-          </button>
-        </form>
+          {success && (
+            <div className="message success">
+              <strong>Success!</strong> Your .ply file has been downloaded.{" "}
+              <a
+                href="https://superspl.at/editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="supersplat-link"
+              >
+                Open in SuperSplat Editor
+              </a>{" "}
+              , drag and drop the .ply file into the editor to view your 3D
+              scene.
+            </div>
+          )}
 
-        {error && (
-          <div className="message error">
-            <strong>Error:</strong> {error}
+          <div className="info">
+            <h2>Supported formats:</h2>
+            <div className="format-badges">
+              <span className="badge">.jpeg</span>
+              <span className="badge">.jpg</span>
+              <span className="badge">.png</span>
+              <span className="badge">.heic</span>
+              <span className="badge">.webp</span>
+            </div>
           </div>
-        )}
 
-        {success && (
-          <div className="message success">
-            <strong>Success!</strong> Your .ply file has been downloaded.{" "}
+          <div className="attribution">
+            Created by{" "}
+            <a
+              href="https://x.com/DavidMcBacon"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="attribution-link"
+            >
+              David McBacon
+            </a>
+          </div>
+        </div>
+      ) : (
+        <>
+          <SparkR3F fileUrl={convertedFileUrl} />
+          <div className="viewer-controls">
+            <button onClick={handleNewUpload} className="viewer-button">
+              Upload New Image
+            </button>
             <a
               href="https://superspl.at/editor"
               target="_blank"
               rel="noopener noreferrer"
-              className="supersplat-link"
+              className="viewer-button viewer-button-link"
             >
-              Open in SuperSplat Editor
-            </a>{" "}
-            , drag and drop the .ply file into the editor to view your 3D scene.
+              Open SuperSplat
+            </a>
           </div>
-        )}
-
-        <div className="info">
-          <h2>Supported formats:</h2>
-          <div className="format-badges">
-            <span className="badge">.jpeg</span>
-            <span className="badge">.jpg</span>
-            <span className="badge">.png</span>
-            <span className="badge">.heic</span>
-            <span className="badge">.webp</span>
-          </div>
-        </div>
-
-        <div className="attribution">
-          Created by{" "}
-          <a
-            href="https://x.com/DavidMcBacon"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="attribution-link"
-          >
-            David McBacon
-          </a>
-        </div>
-      </div>
-      {convertedFileUrl && <SparkR3F fileUrl={convertedFileUrl} />}
+        </>
+      )}
     </div>
   );
 }
