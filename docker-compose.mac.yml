@@ -1,0 +1,24 @@
+version: '3.8'
+
+# Docker Compose configuration for macOS
+# This runs only the frontend in Docker, backend runs natively for GPU acceleration
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile.mac
+      args:
+        - VITE_API_URL=/api
+    container_name: sharp-frontend
+    ports:
+      - "3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - sharp-network
+
+networks:
+  sharp-network:
+    driver: bridge
+

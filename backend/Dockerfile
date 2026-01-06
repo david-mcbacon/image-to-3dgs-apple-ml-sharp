@@ -13,7 +13,7 @@ COPY pyproject.toml /app/
 COPY src/ /app/src/
 
 # Copy requirements and install Python dependencies
-COPY backend/requirements.txt /app/requirements.txt
+COPY cli/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend API code

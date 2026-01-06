@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: sharp-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Cache model weights on host
+      - model-cache:/app/.cache/torch
+      # Mount source code for development (optional)
+      - ./src:/app/src:ro
+    environment:
+      - TORCH_HOME=/app/.cache/torch
+    networks:
+      - sharp-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        - VITE_API_URL=/api
+    container_name: sharp-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - sharp-network
+
+volumes:
+  model-cache:
+    driver: local
+
+networks:
+  sharp-network:
+    driver: bridge
+
