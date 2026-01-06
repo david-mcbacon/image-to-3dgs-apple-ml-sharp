@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 
 // Use relative URL to go through nginx proxy, or absolute for development
@@ -6,6 +6,7 @@ const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 function App() {
   const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
@@ -16,8 +17,21 @@ function App() {
       setFile(selectedFile);
       setError(null);
       setSuccess(false);
+
+      // Create preview URL
+      const previewUrl = URL.createObjectURL(selectedFile);
+      setPreview(previewUrl);
     }
   };
+
+  // Clean up preview URL when component unmounts or file changes
+  useEffect(() => {
+    return () => {
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -72,6 +86,11 @@ function App() {
 
       setSuccess(true);
       setFile(null);
+      // Clean up preview
+      if (preview) {
+        URL.revokeObjectURL(preview);
+        setPreview(null);
+      }
       // Reset file input
       const fileInput = document.getElementById("file-input");
       if (fileInput) {
@@ -107,6 +126,12 @@ function App() {
             </label>
           </div>
 
+          {preview && (
+            <div className="image-preview-wrapper">
+              <img src={preview} alt="Preview" className="image-preview" />
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={!file || loading}
@@ -124,18 +149,40 @@ function App() {
 
         {success && (
           <div className="message success">
-            <strong>Success!</strong> Your .ply file has been downloaded.
+            <strong>Success!</strong> Your .ply file has been downloaded.{" "}
+            <a
+              href="https://superspl.at/editor"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="supersplat-link"
+            >
+              Open in SuperSplat Editor
+            </a>{" "}
+            , drag and drop the .ply file into the editor to view your 3D scene.
           </div>
         )}
 
         <div className="info">
           <h2>Supported formats:</h2>
-          <ul>
-            <li>JPEG (.jpg, .jpeg)</li>
-            <li>PNG (.png)</li>
-            <li>HEIC (.heic)</li>
-            <li>WebP (.webp)</li>
-          </ul>
+          <div className="format-badges">
+            <span className="badge">.jpeg</span>
+            <span className="badge">.jpg</span>
+            <span className="badge">.png</span>
+            <span className="badge">.heic</span>
+            <span className="badge">.webp</span>
+          </div>
+        </div>
+
+        <div className="attribution">
+          Created by{" "}
+          <a
+            href="https://x.com/DavidMcBacon"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="attribution-link"
+          >
+            David McBacon
+          </a>
         </div>
       </div>
     </div>

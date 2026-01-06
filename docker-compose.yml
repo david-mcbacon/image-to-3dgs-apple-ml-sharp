@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   backend:
@@ -12,7 +12,7 @@ services:
       # Cache model weights on host
       - model-cache:/app/.cache/torch
       # Mount source code for development (optional)
-      - ./src:/app/src:ro
+      - ./cli/src:/app/src:ro
     environment:
       - TORCH_HOME=/app/.cache/torch
     networks:
@@ -45,4 +45,3 @@ volumes:
 networks:
   sharp-network:
     driver: bridge
-

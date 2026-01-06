@@ -5,12 +5,10 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Courier New', 'Monaco', 'Menlo', 'Consolas', monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #060608;
   min-height: 100vh;
 }
 
@@ -23,23 +21,24 @@ body {
 }
 
 .container {
-  background: white;
-  border-radius: 16px;
+  background: #111111;
+  border-radius: 4px;
   padding: 40px;
   max-width: 600px;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  border: 1px solid #303030;
 }
 
 h1 {
-  color: #333;
+  color: #EDEDED;
   margin-bottom: 10px;
   font-size: 2.5em;
   text-align: center;
 }
 
 .subtitle {
-  color: #666;
+  color: #999999;
   text-align: center;
   margin-bottom: 30px;
   font-size: 1.1em;
@@ -66,18 +65,22 @@ h1 {
 .file-label {
   display: block;
   padding: 20px;
-  border: 2px dashed #667eea;
-  border-radius: 8px;
+  border: 2px dashed #FA4624;
+  border-radius: 2px;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  color: #667eea;
+  color: #FA4624;
   font-weight: 500;
+  background-color: #060608;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .file-label:hover {
-  background-color: #f0f0ff;
-  border-color: #764ba2;
+  background-color: #111111;
+  border-color: #FA4624;
 }
 
 .file-input:disabled + .file-label {
@@ -85,66 +88,129 @@ h1 {
   cursor: not-allowed;
 }
 
+.image-preview-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 2px;
+  border: 1px solid #303030;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  object-fit: contain;
+}
+
 .convert-button {
   padding: 16px 32px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #FA4624;
+  color: #f0f0f0;
   border: none;
-  border-radius: 8px;
+  border-radius: 2px;
   font-size: 1.1em;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Courier New', 'Monaco', 'Menlo', 'Consolas', monospace;
 }
 
 .convert-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+  background-color: #d93a1f;
+  box-shadow: 0 4px 12px rgba(250, 70, 36, 0.4);
 }
 
 .convert-button:active:not(:disabled) {
-  transform: translateY(0);
+  background-color: #c0321a;
 }
 
 .convert-button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
+  background-color: #303030;
 }
 
 .message {
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 2px;
   margin-bottom: 20px;
+  border: 1px solid;
 }
 
 .message.error {
-  background-color: #fee;
-  color: #c33;
-  border: 1px solid #fcc;
+  background-color: rgba(250, 70, 36, 0.1);
+  color: #FA4624;
+  border-color: #FA4624;
 }
 
 .message.success {
-  background-color: #efe;
-  color: #3c3;
-  border: 1px solid #cfc;
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border-color: #22c55e;
 }
 
 .info {
   margin-top: 30px;
   padding-top: 30px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid #303030;
 }
 
 .info h2 {
-  color: #333;
+  color: #EDEDED;
   margin-bottom: 10px;
   font-size: 1.3em;
 }
 
-.info ul {
-  list-style-position: inside;
-  color: #666;
-  line-height: 1.8;
+.format-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.badge {
+  padding: 6px 12px;
+  background-color: #303030;
+  color: #f0f0f0;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-weight: 500;
+  border: 1px solid #555;
+}
+
+.supersplat-link {
+  color: #22c55e;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.supersplat-link:hover {
+  color: #d93a1f;
+  text-decoration: underline;
+}
+
+.attribution {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #303030;
+  text-align: center;
+  color: #666666;
+  font-size: 0.9em;
+}
+
+.attribution-link {
+  color: #999999;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.attribution-link:hover {
+  color: #FA4624;
+  text-decoration: underline;
 }
 
 @media (max-width: 600px) {

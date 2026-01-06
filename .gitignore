@@ -2,3 +2,5 @@
 /cli/output-3dgs/*.ply
 __pycache__
 .DS_Store
+package-lock.json
+node_modules/

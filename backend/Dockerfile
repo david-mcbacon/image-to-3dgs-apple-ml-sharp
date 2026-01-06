@@ -8,12 +8,14 @@ RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy pyproject.toml and source code first (needed for -e . in requirements.txt)
-COPY pyproject.toml /app/
-COPY src/ /app/src/
-
-# Copy requirements and install Python dependencies
+# Copy cli directory contents (pyproject.toml, src/, requirements.txt)
+# This is needed because requirements.txt has -e . which requires pyproject.toml
+COPY cli/pyproject.toml /app/
+COPY cli/src/ /app/src/
 COPY cli/requirements.txt /app/requirements.txt
+
+# Install Python dependencies from cli directory
+# Change to /app (which now has the cli structure) and install
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend API code
