@@ -108,7 +108,8 @@ function App() {
       <div className="container">
         <h1>Sharp 3DGS Converter</h1>
         <p className="subtitle">
-          Convert images to 3D Gaussian Splatting (.ply) files
+          Convert images to 3D Gaussian Splatting (.ply) files with Apple's
+          ML-SHARP model
         </p>
 
         <form onSubmit={handleSubmit} className="upload-form">
