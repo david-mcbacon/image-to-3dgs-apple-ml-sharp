@@ -104,19 +104,20 @@ install_requirements() {
     # Activate the environment
     conda activate "$SHARP_ENV"
     
-    # Install requirements
-    if [[ -f "$PROJECT_ROOT/cli/requirements.txt" ]]; then
-        pip install -r "$PROJECT_ROOT/cli/requirements.txt"
+    # Change to cli directory for installation (requirements.txt has -e . which needs pyproject.toml)
+    cd "$PROJECT_ROOT/cli"
+    
+    # Install requirements from cli directory
+    if [[ -f "requirements.txt" ]]; then
+        pip install -r requirements.txt
     else
-        echo "Warning: requirements.txt not found at $PROJECT_ROOT/cli"
+        echo "Warning: requirements.txt not found in cli directory"
         echo "Installing basic dependencies..."
         pip install fastapi uvicorn python-multipart
     fi
     
-    # Install the package in editable mode
-    if [[ -f "$PROJECT_ROOT/cli/pyproject.toml" ]] || [[ -f "$PROJECT_ROOT/cli/setup.py" ]]; then
-        pip install -e "$PROJECT_ROOT"
-    fi
+    # Return to project root
+    cd "$PROJECT_ROOT"
     
     echo ""
     echo "Requirements installed successfully!"
