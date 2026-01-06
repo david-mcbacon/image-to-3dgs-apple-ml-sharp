@@ -11,6 +11,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [convertedFileUrl, setConvertedFileUrl] = useState(null);
 
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
@@ -31,8 +32,11 @@ function App() {
       if (preview) {
         URL.revokeObjectURL(preview);
       }
+      if (convertedFileUrl) {
+        URL.revokeObjectURL(convertedFileUrl);
+      }
     };
-  }, [preview]);
+  }, [preview, convertedFileUrl]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,17 +78,20 @@ function App() {
         }
       }
 
-      // Download the file
+      // Get the file blob
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
+
+      // Download the file
       const a = document.createElement("a");
       a.href = url;
       a.download = filename;
       document.body.appendChild(a);
       a.click();
-      window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 
+      // Store the URL for the viewer (don't revoke it yet)
+      setConvertedFileUrl(url);
       setSuccess(true);
       setFile(null);
       // Clean up preview
@@ -106,7 +113,7 @@ function App() {
 
   return (
     <div className="app">
-      {/* <div className="container">
+      <div className="container">
         <h1>Sharp 3DGS Converter</h1>
         <p className="subtitle">
           Convert images to 3D Gaussian Splatting (.ply) files with Apple's
@@ -186,8 +193,8 @@ function App() {
             David McBacon
           </a>
         </div>
-      </div> */}
-      <SparkR3F />
+      </div>
+      {convertedFileUrl && <SparkR3F fileUrl={convertedFileUrl} />}
     </div>
   );
 }

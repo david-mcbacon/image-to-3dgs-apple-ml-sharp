@@ -8,7 +8,7 @@ import { useRevealAnimation } from "../hooks/use-reveal-animation";
 /**
  * Separate `Scene` component to be used in the React Three Fiber `Canvas` component so that we can use React Three Fiber hooks like `useThree`
  */
-function Scene() {
+function Scene({ fileUrl }) {
   const renderer = useThree((state) => state.gl);
   const meshRef = useRef(null);
 
@@ -23,9 +23,9 @@ function Scene() {
   // Memoize the `SplatMesh` `args` prop so that we don't re-create the `SplatMesh` on every render
   const splatMeshArgs = useMemo(
     () => ({
-      url: "/ff-water-tunnel.splat",
+      url: fileUrl,
     }),
-    []
+    [fileUrl]
   );
 
   return (
@@ -41,14 +41,14 @@ function Scene() {
   );
 }
 
-export default function SparkR3F() {
+export default function SparkR3F({ fileUrl }) {
   return (
     <Canvas
       gl={{ antialias: false }}
       camera={{ position: [0, 0, 0], fov: 50 }}
       style={{ width: "100%", height: "100vh" }}
     >
-      <Scene />
+      <Scene fileUrl={fileUrl} />
     </Canvas>
   );
 }
