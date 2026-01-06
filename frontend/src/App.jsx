@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
+import SparkR3F from "./components/splat-viewer";
 
 // Use relative URL to go through nginx proxy, or absolute for development
 const API_URL = import.meta.env.VITE_API_URL || "/api";
@@ -105,7 +106,7 @@ function App() {
 
   return (
     <div className="app">
-      <div className="container">
+      {/* <div className="container">
         <h1>Sharp 3DGS Converter</h1>
         <p className="subtitle">
           Convert images to 3D Gaussian Splatting (.ply) files with Apple's
@@ -185,7 +186,8 @@ function App() {
             David McBacon
           </a>
         </div>
-      </div>
+      </div> */}
+      <SparkR3F />
     </div>
   );
 }
